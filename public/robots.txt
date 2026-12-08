@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /404.html
 
-Sitemap: https://v2fit.onrender.com/sitemap.xml
+Sitemap: https://we-2-fit.onrender.com/sitemap.xml

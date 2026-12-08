@@ -11,7 +11,7 @@ import json, os, shutil, datetime, html
 # ======================= CONFIG — EDIT THIS =======================
 CONFIG = {
     "name": "V2 Fit",
-    "domain": "https://v2fit.onrender.com",   # change to your real domain (no trailing slash)
+    "domain": "https://we-2-fit.onrender.com",   # change to your real domain (no trailing slash)
     "city": "Jaipur",                          # your city
     "area": "Malviya Nagar",                   # your locality / area
     "state": "Rajasthan",
