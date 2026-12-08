@@ -1,4 +1,4 @@
-# V2 Fit – Luxury Gym Website
+# WE2FIT – Luxury Gym Website
 
 ## 1. अपनी डिटेल डालें
 `build.py` के ऊपर CONFIG में अपना domain, address, city, area, phone, WhatsApp, map lat/lng बदलें। फिर `python3 build.py` चलाएँ (या Render अपने-आप चलाएगा)।

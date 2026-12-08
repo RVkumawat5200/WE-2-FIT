@@ -1,1 +1,1 @@
-{"name": "V2 Fit", "short_name": "V2 Fit", "start_url": "/", "display": "standalone", "background_color": "#0b0b0d", "theme_color": "#0b0b0d", "icons": [{"src": "/assets/img/logo.svg", "sizes": "any", "type": "image/svg+xml"}]}
+{"name": "WE2FIT", "short_name": "WE2FIT", "start_url": "/", "display": "standalone", "background_color": "#0b0b0d", "theme_color": "#0b0b0d", "icons": [{"src": "/assets/img/logo.svg", "sizes": "any", "type": "image/svg+xml"}]}

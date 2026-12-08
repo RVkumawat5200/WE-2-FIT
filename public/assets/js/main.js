@@ -125,7 +125,7 @@
       });
       if (!ok) { msg.className = 'form-msg err'; msg.textContent = 'Please enter a valid name and 10-digit phone number.'; return; }
       var fd = new FormData(form);
-      var text = 'Hi V2 Fit! I want to book: ' + fd.get('plan') + '%0AName: ' + encodeURIComponent(fd.get('name')) +
+      var text = 'Hi WE2FIT! I want to book: ' + fd.get('plan') + '%0AName: ' + encodeURIComponent(fd.get('name')) +
         '%0APhone: ' + encodeURIComponent(fd.get('phone')) + '%0AEmail: ' + encodeURIComponent(fd.get('email') || '-') +
         '%0ATime: ' + encodeURIComponent(fd.get('time')) + '%0AMessage: ' + encodeURIComponent(fd.get('msg') || '-');
       var wa = (document.querySelector('.wa') || {}).href || '';

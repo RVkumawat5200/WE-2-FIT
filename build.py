@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-V2 Fit website builder.
+WE2FIT website builder.
 1) Edit the CONFIG below (domain, address, phone, city, etc.)
 2) Run:  python3 build.py
 All HTML pages, sitemap.xml and robots.txt are regenerated in /public.
@@ -10,7 +10,7 @@ import json, os, shutil, datetime, html
 
 # ======================= CONFIG — EDIT THIS =======================
 CONFIG = {
-    "name": "V2 Fit",
+    "name": "WE2FIT",
     "domain": "https://we-2-fit.onrender.com",   # change to your real domain (no trailing slash)
     "city": "Jaipur",                          # your city
     "area": "Chomu",                   # your locality / area
@@ -132,11 +132,11 @@ def page(file, title, desc, keywords, body, extra_schema=None, h_class=""):
 {ld}
 </head>
 <body class="{h_class}">
-<div class="loader" aria-hidden="true"><span>V2<em>FIT</em></span></div>
+<div class="loader" aria-hidden="true"><span>WE2<em>FIT</em></span></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="header" id="top">
   <div class="container nav-wrap">
-    <a href="index.html" class="logo" aria-label="{C['name']} home"><span>V2</span>FIT</a>
+    <a href="index.html" class="logo" aria-label="{C['name']} home"><span>WE2</span>FIT</a>
     <nav aria-label="Main navigation"><ul class="nav" id="nav">{nav}</ul></nav>
     <a href="contact.html#trial" class="btn btn-gold nav-cta">Free Trial</a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
@@ -148,7 +148,7 @@ def page(file, title, desc, keywords, body, extra_schema=None, h_class=""):
 <footer class="footer">
   <div class="container footer-grid">
     <div>
-      <a href="index.html" class="logo"><span>V2</span>FIT</a>
+      <a href="index.html" class="logo"><span>WE2</span>FIT</a>
       <p class="muted">{C['name']} — the best luxury gym in {e(LOC)}. Premium equipment, certified trainers and results you can see.</p>
       <div class="socials">
         {"".join(f'<a href="{C[k]}" target="_blank" rel="noopener" aria-label="{n}">{a}</a>' for k,n,a in [("instagram","Instagram","IG"),("facebook","Facebook","FB"),("youtube","YouTube","YT")] if C[k])}
@@ -162,7 +162,7 @@ def page(file, title, desc, keywords, body, extra_schema=None, h_class=""):
   </div>
   <div class="container copy">© <span id="year">2026</span> {C['name']}. All rights reserved. · Best gym near me in {e(LOC)}</div>
 </footer>
-<a class="wa" href="https://wa.me/{C['whatsapp']}?text=Hi%20V2%20Fit%2C%20I%20want%20a%20free%20trial" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+<a class="wa" href="https://wa.me/{C['whatsapp']}?text=Hi%20WE2FIT%2C%20I%20want%20a%20free%20trial" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
 <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.5.4.1.1.1.7-.1 1.3z"/></svg></a>
 <button class="totop" id="totop" aria-label="Back to top">↑</button>
 <script src="assets/js/main.js" defer></script>
@@ -200,7 +200,7 @@ TIMES = ["06:00","07:00","08:00","17:00","18:00","19:00","20:00"]
 DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat"]
 SCH = ["HIIT","Yoga","CrossFit","Zumba","Boxing","Strength"]
 FAQS = [("Which is the best gym near me?", f"{C['name']} in {LOC} is rated among the best gyms in {C['city']} for its premium equipment, certified trainers and flexible timings from 5 AM to 11 PM."),
-        ("What are the gym fees at V2 Fit?", "Memberships start at ₹2,499 per month. Quarterly, half-yearly and annual plans offer bigger savings plus personal training sessions."),
+        ("What are the gym fees at WE2FIT?", "Memberships start at ₹2,499 per month. Quarterly, half-yearly and annual plans offer bigger savings plus personal training sessions."),
         ("Do you offer a free trial?", "Yes — every new visitor gets a free 1-day trial pass including a fitness assessment. Book it on our contact page or WhatsApp us."),
         ("Is there a separate ladies batch?", "Yes, a dedicated ladies-only batch runs every day from 11 AM to 4 PM with female trainers."),
         ("Do you provide personal trainers and diet plans?", "Yes, certified personal trainers create custom workout and Indian diet plans for weight loss, muscle gain and general fitness."),
@@ -237,20 +237,20 @@ def schedule_table():
 
 MAP = f'<iframe class="map" title="{C["name"]} gym location map in {e(LOC)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q={C["lat"]},{C["lng"]}&z=15&output=embed"></iframe>'
 
-KW_BASE = f"gym near me, best gym near me, gym in {C['city']}, gym in {C['area']}, best gym in {C['city']}, gym near {C['area']}, fitness center near me, V2 Fit, V2 Fit gym, luxury gym {C['city']}"
+KW_BASE = f"gym near me, best gym near me, gym in {C['city']}, gym in {C['area']}, best gym in {C['city']}, gym near {C['area']}, fitness center near me, WE2FIT, WE2FIT gym, luxury gym {C['city']}"
 
 PAGES = {}
 
 PAGES["index.html"] = dict(
- title=f"V2 Fit – Best Gym Near Me in {LOC} | Luxury Gym & Fitness Center",
- desc=f"V2 Fit is the best luxury gym near you in {LOC}. Personal training, weight loss, CrossFit, yoga, Zumba & boxing. Open 5 AM–11 PM. Book your free trial today!",
+ title=f"WE2FIT – Best Gym Near Me in {LOC} | Luxury Gym & Fitness Center",
+ desc=f"WE2FIT is the best luxury gym near you in {LOC}. Personal training, weight loss, CrossFit, yoga, Zumba & boxing. Open 5 AM–11 PM. Book your free trial today!",
  kw=KW_BASE + f", gym near me with fees, unisex gym near me, gym for weight loss near me, 24 hour gym near me, gym membership {C['city']}",
  cls="home",
  body=f"""<section class="hero">
-<div class="hero-bg">{img('hero', f"Luxury gym floor at V2 Fit, best gym in {LOC}", eager=True)}</div>
+<div class="hero-bg">{img('hero', f"Luxury gym floor at WE2FIT, best gym in {LOC}", eager=True)}</div>
 <div class="container hero-in">
 <p class="eyebrow reveal">Premium Fitness Club · {e(LOC)}</p>
-<h1 class="reveal">Train like an <em>icon</em>.<br>V2 Fit — the best gym near you.</h1>
+<h1 class="reveal">Train like an <em>icon</em>.<br>WE2FIT — the best gym near you.</h1>
 <p class="lead reveal">Ultra-luxury equipment, elite certified coaches and a community that pushes you further. Welcome to {e(C['city'])}'s most premium gym.</p>
 <div class="hero-cta reveal"><a href="contact.html#trial" class="btn btn-gold">Book Free Trial</a><a href="membership.html" class="btn btn-line">View Plans</a></div>
 <div class="stats reveal">
@@ -263,9 +263,9 @@ PAGES["index.html"] = dict(
 <section class="marquee" aria-hidden="true"><div class="track">STRENGTH ✦ CARDIO ✦ CROSSFIT ✦ YOGA ✦ ZUMBA ✦ BOXING ✦ PERSONAL TRAINING ✦ STEAM & SAUNA ✦ STRENGTH ✦ CARDIO ✦ CROSSFIT ✦ YOGA ✦ ZUMBA ✦ BOXING ✦ PERSONAL TRAINING ✦ STEAM & SAUNA ✦</div></section>
 
 <section class="section" id="why"><div class="container split">
-<div class="reveal">{img('floor', f"Premium strength training area inside V2 Fit gym {C['city']}", 'rounded')}</div>
-<div class="reveal"><p class="eyebrow">Why V2 Fit</p><h2>Not just a gym. A <em>luxury</em> fitness experience.</h2>
-<p>Looking for the best gym near me in {e(LOC)}? V2 Fit brings international-standard equipment, spotless hygiene and personal attention under one roof.</p>
+<div class="reveal">{img('floor', f"Premium strength training area inside WE2FIT gym {C['city']}", 'rounded')}</div>
+<div class="reveal"><p class="eyebrow">Why WE2FIT</p><h2>Not just a gym. A <em>luxury</em> fitness experience.</h2>
+<p>Looking for the best gym near me in {e(LOC)}? WE2FIT brings international-standard equipment, spotless hygiene and personal attention under one roof.</p>
 <ul class="ticks"><li>Imported Technogym & Hammer Strength machines</li><li>Certified trainers with custom diet plans</li><li>Steam, sauna & premium locker rooms</li><li>Fully air-conditioned, 12,000 sq.ft floor</li><li>Separate ladies batch & free parking</li></ul>
 <a href="about.html" class="btn btn-line">Discover Our Story</a></div></div></section>
 
@@ -289,15 +289,15 @@ PAGES["index.html"] = dict(
 {CTA}""", schema=faq_schema())
 
 PAGES["about.html"] = dict(
- title=f"About V2 Fit | Premium Gym & Fitness Club in {LOC}",
- desc=f"Learn about V2 Fit, a luxury gym in {LOC} built for real results. Our story, mission, world-class facilities and amenities — the top-rated gym near you.",
- kw=KW_BASE + f", about V2 Fit, premium gym {C['city']}, gym with steam and sauna near me, AC gym near me",
- body=hero_small("About V2 Fit", f"Built in {e(C['city'])} with one goal — to make world-class fitness feel personal.", "floor") + f"""
+ title=f"About WE2FIT | Premium Gym & Fitness Club in {LOC}",
+ desc=f"Learn about WE2FIT, a luxury gym in {LOC} built for real results. Our story, mission, world-class facilities and amenities — the top-rated gym near you.",
+ kw=KW_BASE + f", about WE2FIT, premium gym {C['city']}, gym with steam and sauna near me, AC gym near me",
+ body=hero_small("About WE2FIT", f"Built in {e(C['city'])} with one goal — to make world-class fitness feel personal.", "floor") + f"""
 <section class="section"><div class="container split">
 <div class="reveal"><p class="eyebrow">Our Story</p><h2>From one passion to {e(C['city'])}'s <em>most loved</em> gym</h2>
-<p>V2 Fit was founded by athletes who were tired of crowded, outdated gyms. We set out to build a space that feels like a luxury club — with the coaching quality of a pro sports facility.</p>
+<p>WE2FIT was founded by athletes who were tired of crowded, outdated gyms. We set out to build a space that feels like a luxury club — with the coaching quality of a pro sports facility.</p>
 <p>Today, 2,500+ members in {e(LOC)} trust us for weight loss, muscle building, sports conditioning and overall wellness.</p></div>
-<div class="reveal">{img('weights', f"Free weights section at V2 Fit gym {LOC}", 'rounded')}</div></div></section>
+<div class="reveal">{img('weights', f"Free weights section at WE2FIT gym {LOC}", 'rounded')}</div></div></section>
 <section class="section dark"><div class="container"><div class="head reveal"><p class="eyebrow">Facilities</p><h2>World-class <em>amenities</em></h2></div>
 <div class="grid g3 feats">
 {"".join(f'<div class="feat reveal"><span class="ico">{i}</span><h3>{t}</h3><p>{d}</p></div>' for i,t,d in [("◆","Imported Equipment","Technogym, Hammer Strength, Panatta & Life Fitness."),("❄","Fully Air-Conditioned","Climate-controlled floor with fresh-air circulation."),("♨","Steam & Sauna","Recover faster in our premium spa zone."),("⚿","Smart Lockers","Secure digital lockers with luxury showers."),("☕","Protein Bar","Shakes, supplements & healthy snacks."),("P","Free Parking","Ample car and bike parking for members.")])}
@@ -308,8 +308,8 @@ PAGES["about.html"] = dict(
 <div class="feat reveal"><h3>Values</h3><p>Discipline, hygiene, respect and relentless progress.</p></div></div></section>{CTA}""")
 
 PAGES["classes.html"] = dict(
- title=f"Gym Classes in {C['city']} – CrossFit, Yoga, Zumba, HIIT | V2 Fit",
- desc=f"Explore group fitness classes near you at V2 Fit {LOC}: strength training, CrossFit, HIIT, yoga, Zumba, boxing & personal training for all levels.",
+ title=f"Gym Classes in {C['city']} – CrossFit, Yoga, Zumba, HIIT | WE2FIT",
+ desc=f"Explore group fitness classes near you at WE2FIT {LOC}: strength training, CrossFit, HIIT, yoga, Zumba, boxing & personal training for all levels.",
  kw=KW_BASE + f", zumba classes near me, yoga classes near me, crossfit near me, boxing classes near me, personal trainer near me, HIIT classes {C['city']}",
  body=hero_small("Classes & Programs", "Eight signature programs. One goal — the best version of you.", "cross") + f"""
 <section class="section"><div class="container"><div class="grid g4">{class_cards()}</div>
@@ -317,8 +317,8 @@ PAGES["classes.html"] = dict(
  schema={"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"name":c[1]} for i,c in enumerate(CLASSES)]})
 
 PAGES["schedule.html"] = dict(
- title=f"Gym Timings & Class Schedule | V2 Fit {LOC}",
- desc=f"V2 Fit gym timings: Mon–Sat 5 AM–11 PM, Sunday 7 AM–1 PM. View the weekly class schedule for HIIT, yoga, CrossFit, Zumba & boxing in {LOC}.",
+ title=f"Gym Timings & Class Schedule | WE2FIT {LOC}",
+ desc=f"WE2FIT gym timings: Mon–Sat 5 AM–11 PM, Sunday 7 AM–1 PM. View the weekly class schedule for HIIT, yoga, CrossFit, Zumba & boxing in {LOC}.",
  kw=KW_BASE + f", gym timings near me, gym open now near me, morning gym near me, evening gym batch {C['city']}, ladies gym timing near me",
  body=hero_small("Timings & Schedule", "Early bird or night owl — we've got a slot for you.", "hiit") + f"""
 <section class="section"><div class="container">
@@ -331,15 +331,15 @@ PAGES["schedule.html"] = dict(
 {schedule_table()}</div></section>{CTA}""")
 
 PAGES["trainers.html"] = dict(
- title=f"Certified Personal Trainers in {C['city']} | V2 Fit Coaches",
- desc=f"Meet V2 Fit's certified personal trainers in {LOC}. Expert coaches for weight loss, bodybuilding, CrossFit, yoga and nutrition — find a personal trainer near you.",
+ title=f"Certified Personal Trainers in {C['city']} | WE2FIT Coaches",
+ desc=f"Meet WE2FIT's certified personal trainers in {LOC}. Expert coaches for weight loss, bodybuilding, CrossFit, yoga and nutrition — find a personal trainer near you.",
  kw=KW_BASE + f", personal trainer near me, fitness trainer {C['city']}, female trainer near me, gym trainer near me",
  body=hero_small("Our Trainers", "Certified. Experienced. Obsessed with your results.", "t3") + f"""
 <section class="section"><div class="container"><div class="grid g4">{trainer_cards()}</div></div></section>{CTA}""")
 
 PAGES["membership.html"] = dict(
- title=f"Gym Membership Fees & Plans in {C['city']} | V2 Fit",
- desc=f"Affordable luxury gym membership in {LOC}. Monthly from ₹2,499, quarterly, half-yearly and annual plans with personal training. Compare V2 Fit gym fees.",
+ title=f"Gym Membership Fees & Plans in {C['city']} | WE2FIT",
+ desc=f"Affordable luxury gym membership in {LOC}. Monthly from ₹2,499, quarterly, half-yearly and annual plans with personal training. Compare WE2FIT gym fees.",
  kw=KW_BASE + f", gym fees near me, gym membership price {C['city']}, cheap gym near me, monthly gym fees, gym packages near me",
  body=hero_small("Membership Plans", "Premium fitness. Honest pricing. No admission fee this month.", "weights") + f"""
 <section class="section"><div class="container"><div class="grid g4">{plan_cards()}</div>
@@ -348,18 +348,18 @@ PAGES["membership.html"] = dict(
  schema=faq_schema())
 
 PAGES["gallery.html"] = dict(
- title=f"Gym Photos & Gallery | V2 Fit Luxury Gym {LOC}",
- desc=f"See inside V2 Fit — photos of our luxury gym floor, equipment, cardio zone, yoga studio and classes in {LOC}. The best-looking gym near you.",
- kw=KW_BASE + f", gym photos, gym interior {C['city']}, V2 Fit photos",
+ title=f"Gym Photos & Gallery | WE2FIT Luxury Gym {LOC}",
+ desc=f"See inside WE2FIT — photos of our luxury gym floor, equipment, cardio zone, yoga studio and classes in {LOC}. The best-looking gym near you.",
+ kw=KW_BASE + f", gym photos, gym interior {C['city']}, WE2FIT photos",
  body=hero_small("Gallery", "Step inside the most premium gym in town.", "g1") + f"""
 <section class="section"><div class="container"><div class="gallery">
-{"".join(f'<button class="g-item reveal" data-full="{IMG[k]}" aria-label="Open photo: {e(a)}">{img(k, a)}</button>' for k,a in [("g1",f"Dumbbell rack at V2 Fit gym {C['city']}"),("g2","Member doing battle ropes workout"),("g3","Strength training at V2 Fit"),("g4","Group workout class at V2 Fit"),("cardio","Cardio zone treadmills"),("yoga","Yoga studio session"),("box","Boxing training area"),("zumba","Zumba dance fitness class"),("hiit","HIIT functional training")])}
+{"".join(f'<button class="g-item reveal" data-full="{IMG[k]}" aria-label="Open photo: {e(a)}">{img(k, a)}</button>' for k,a in [("g1",f"Dumbbell rack at WE2FIT gym {C['city']}"),("g2","Member doing battle ropes workout"),("g3","Strength training at WE2FIT"),("g4","Group workout class at WE2FIT"),("cardio","Cardio zone treadmills"),("yoga","Yoga studio session"),("box","Boxing training area"),("zumba","Zumba dance fitness class"),("hiit","HIIT functional training")])}
 </div></div></section>
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden><button class="lb-close" aria-label="Close">×</button><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""></div>{CTA}""")
 
 PAGES["contact.html"] = dict(
- title=f"Contact V2 Fit | Gym Address, Location & Free Trial – {LOC}",
- desc=f"Visit V2 Fit in {LOC}. Call {C['phone']}, WhatsApp us or book a free gym trial online. Get directions to the best gym near you.",
+ title=f"Contact WE2FIT | Gym Address, Location & Free Trial – {LOC}",
+ desc=f"Visit WE2FIT in {LOC}. Call {C['phone']}, WhatsApp us or book a free gym trial online. Get directions to the best gym near you.",
  kw=KW_BASE + f", gym address {C['area']}, gym contact number, gym location {C['city']}, free gym trial near me",
  body=hero_small("Contact & Location", "Your free trial is one message away.", "box") + f"""
 <section class="section" id="trial"><div class="container split">
@@ -399,7 +399,7 @@ def main():
     sm += "</urlset>\n"
     open(os.path.join(OUT, "sitemap.xml"), "w").write(sm)
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /404.html\n\nSitemap: {C['domain']}/sitemap.xml\n")
-    open(os.path.join(OUT, "site.webmanifest"), "w").write(json.dumps({"name": C["name"], "short_name": "V2 Fit", "start_url": "/", "display": "standalone", "background_color": "#0b0b0d", "theme_color": "#0b0b0d", "icons": [{"src": "/assets/img/logo.svg", "sizes": "any", "type": "image/svg+xml"}]}))
+    open(os.path.join(OUT, "site.webmanifest"), "w").write(json.dumps({"name": C["name"], "short_name": "WE2FIT", "start_url": "/", "display": "standalone", "background_color": "#0b0b0d", "theme_color": "#0b0b0d", "icons": [{"src": "/assets/img/logo.svg", "sizes": "any", "type": "image/svg+xml"}]}))
     if C.get("google_html_file"):
         open(os.path.join(OUT, C["google_html_file"]), "w").write(f"google-site-verification: {C['google_html_file']}")
     print(f"Built {len(PAGES)} pages + 404, sitemap.xml, robots.txt -> {OUT}")
