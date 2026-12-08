@@ -22,8 +22,8 @@ CONFIG = {
     "email": "rvkaistudio1000@gmail.com",
     "lat": "27.1660", "lng": "75.7240",
     "instagram": "",
-    "facebook": "https://facebook.com/v2fit",
-    "youtube": "https://youtube.com/@v2fit",
+    "facebook": "",
+    "youtube": "",
     "google_verification": "",
     "google_html_file": "googlede7a1c8db8d5613e.html",  # Search Console HTML-file verification   # paste Google Search Console HTML-tag code here (optional)
 }
