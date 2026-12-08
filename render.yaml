@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: v2fit
+    runtime: static
+    buildCommand: python3 build.py
+    staticPublishPath: ./public
+    pullRequestPreviewsEnabled: false
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=604800
+    routes:
+      - type: rewrite
+        source: /home
+        destination: /index.html
