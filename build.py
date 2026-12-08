@@ -13,15 +13,15 @@ CONFIG = {
     "name": "V2 Fit",
     "domain": "https://we-2-fit.onrender.com",   # change to your real domain (no trailing slash)
     "city": "Jaipur",                          # your city
-    "area": "Malviya Nagar",                   # your locality / area
+    "area": "Chomu",                   # your locality / area
     "state": "Rajasthan",
-    "pincode": "302017",
-    "street": "Plot 12, Main Road, Near City Mall",
-    "phone": "+91 98765 43210",
-    "whatsapp": "919876543210",
-    "email": "info@v2fit.in",
-    "lat": "26.8530", "lng": "75.8047",
-    "instagram": "https://instagram.com/v2fit",
+    "pincode": "303702",
+    "street": "",                                # optional: shop/plot no., road
+    "phone": "+91 90790 95200",
+    "whatsapp": "919079095200",
+    "email": "rvkaistudio1000@gmail.com",
+    "lat": "27.1660", "lng": "75.7240",
+    "instagram": "",
     "facebook": "https://facebook.com/v2fit",
     "youtube": "https://youtube.com/@v2fit",
     "google_verification": "",
@@ -34,6 +34,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "public")
 TODAY = datetime.date.today().isoformat()
 LOC = f"{C['area']}, {C['city']}"
+ADDR_PREFIX = (html.escape(C["street"]) + ", ") if C["street"] else ""
 U = "https://images.unsplash.com/"
 IMG = {
     "hero":   U + "photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1920&q=75",
@@ -75,13 +76,13 @@ def business_schema():
         "image": IMG["hero"], "logo": C["domain"] + "/assets/img/logo.svg",
         "telephone": C["phone"], "email": C["email"], "priceRange": "₹₹",
         "description": f"{C['name']} is a premium luxury gym in {LOC} offering personal training, strength, cardio, CrossFit, yoga, Zumba and boxing.",
-        "address": {"@type": "PostalAddress", "streetAddress": C["street"], "addressLocality": C["city"],
+        "address": {"@type": "PostalAddress", "streetAddress": C["street"] or C["area"], "addressLocality": C["city"],
                     "addressRegion": C["state"], "postalCode": C["pincode"], "addressCountry": "IN"},
         "geo": {"@type": "GeoCoordinates", "latitude": C["lat"], "longitude": C["lng"]},
         "openingHoursSpecification": [
             {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "05:00", "closes": "23:00"},
             {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "07:00", "closes": "13:00"}],
-        "sameAs": [C["instagram"], C["facebook"], C["youtube"]],
+        "sameAs": [x for x in (C["instagram"], C["facebook"], C["youtube"]) if x],
         "areaServed": [C["area"], C["city"]],
     }
 
@@ -150,15 +151,13 @@ def page(file, title, desc, keywords, body, extra_schema=None, h_class=""):
       <a href="index.html" class="logo"><span>V2</span>FIT</a>
       <p class="muted">{C['name']} — the best luxury gym in {e(LOC)}. Premium equipment, certified trainers and results you can see.</p>
       <div class="socials">
-        <a href="{C['instagram']}" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
-        <a href="{C['facebook']}" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
-        <a href="{C['youtube']}" target="_blank" rel="noopener" aria-label="YouTube">YT</a>
+        {"".join(f'<a href="{C[k]}" target="_blank" rel="noopener" aria-label="{n}">{a}</a>' for k,n,a in [("instagram","Instagram","IG"),("facebook","Facebook","FB"),("youtube","YouTube","YT")] if C[k])}
       </div>
     </div>
     <div><h3>Explore</h3><ul>{"".join(f'<li><a href="{f}">{n}</a></li>' for f, n in NAV)}</ul></div>
     <div><h3>Hours</h3><ul class="muted"><li>Mon – Sat: 5:00 AM – 11:00 PM</li><li>Sunday: 7:00 AM – 1:00 PM</li><li>Ladies batch: 11 AM – 4 PM</li></ul></div>
     <div><h3>Visit</h3>
-      <address class="muted">{e(C['street'])},<br>{e(LOC)}, {e(C['state'])} {C['pincode']}<br>
+      <address class="muted">{ADDR_PREFIX}{e(LOC)}, {e(C['state'])} {C['pincode']}<br>
       <a href="tel:{C['phone'].replace(' ','')}">{C['phone']}</a><br><a href="mailto:{C['email']}">{C['email']}</a></address></div>
   </div>
   <div class="container copy">© <span id="year">2026</span> {C['name']}. All rights reserved. · Best gym near me in {e(LOC)}</div>
@@ -360,7 +359,7 @@ PAGES["gallery.html"] = dict(
 
 PAGES["contact.html"] = dict(
  title=f"Contact V2 Fit | Gym Address, Location & Free Trial – {LOC}",
- desc=f"Visit V2 Fit at {C['street']}, {LOC}. Call {C['phone']}, WhatsApp us or book a free gym trial online. Get directions to the best gym near you.",
+ desc=f"Visit V2 Fit in {LOC}. Call {C['phone']}, WhatsApp us or book a free gym trial online. Get directions to the best gym near you.",
  kw=KW_BASE + f", gym address {C['area']}, gym contact number, gym location {C['city']}, free gym trial near me",
  body=hero_small("Contact & Location", "Your free trial is one message away.", "box") + f"""
 <section class="section" id="trial"><div class="container split">
@@ -375,7 +374,7 @@ PAGES["contact.html"] = dict(
 <button class="btn btn-gold" type="submit">Send via WhatsApp</button>
 <p class="form-msg" id="formMsg" role="status"></p></form></div>
 <div class="reveal"><div class="info">
-<h3>Address</h3><p>{e(C['street'])}, {e(LOC)}, {e(C['state'])} {C['pincode']}</p>
+<h3>Address</h3><p>{ADDR_PREFIX}{e(LOC)}, {e(C['state'])} {C['pincode']}</p>
 <h3>Phone</h3><p><a href="tel:{C['phone'].replace(' ','')}">{C['phone']}</a></p>
 <h3>Email</h3><p><a href="mailto:{C['email']}">{C['email']}</a></p>
 <h3>Hours</h3><p>Mon–Sat 5 AM – 11 PM · Sun 7 AM – 1 PM</p>
