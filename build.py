@@ -24,7 +24,8 @@ CONFIG = {
     "instagram": "https://instagram.com/v2fit",
     "facebook": "https://facebook.com/v2fit",
     "youtube": "https://youtube.com/@v2fit",
-    "google_verification": "",   # paste Google Search Console HTML-tag code here (optional)
+    "google_verification": "",
+    "google_html_file": "googlede7a1c8db8d5613e.html",  # Search Console HTML-file verification   # paste Google Search Console HTML-tag code here (optional)
 }
 # ==================================================================
 
@@ -400,6 +401,8 @@ def main():
     open(os.path.join(OUT, "sitemap.xml"), "w").write(sm)
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /404.html\n\nSitemap: {C['domain']}/sitemap.xml\n")
     open(os.path.join(OUT, "site.webmanifest"), "w").write(json.dumps({"name": C["name"], "short_name": "V2 Fit", "start_url": "/", "display": "standalone", "background_color": "#0b0b0d", "theme_color": "#0b0b0d", "icons": [{"src": "/assets/img/logo.svg", "sizes": "any", "type": "image/svg+xml"}]}))
+    if C.get("google_html_file"):
+        open(os.path.join(OUT, C["google_html_file"]), "w").write(f"google-site-verification: {C['google_html_file']}")
     print(f"Built {len(PAGES)} pages + 404, sitemap.xml, robots.txt -> {OUT}")
 
 if __name__ == "__main__":
